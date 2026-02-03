@@ -1,0 +1,19 @@
+services:
+  ezbookkeeping:
+    image: ezbookkeeping:${IMAGE_TAG}
+    container_name: ezbookkeeping
+    hostname: "ezbookkeeping"
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - "EBK_SERVER_ENABLE_GZIP=true"
+      - "EBK_DATABASE_TYPE=sqlite3"
+      - "EBK_LOG_MODE=file"
+    volumes:
+      - "/etc/localtime:/etc/localtime:ro"
+      - "/var/lib/ezbookkeeping/storage:/ezbookkeeping/storage" # make sure the UID:GID is 1000:1000
+      - "/var/lib/ezbookkeeping/data:/ezbookkeeping/data" # make sure the UID:GID is 1000:1000
+      - "/var/log/ezbookkeeping:/ezbookkeeping/log" # make sure the UID:GID is 1000:1000
+      
